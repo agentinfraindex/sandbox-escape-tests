@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "provider": "openshell",
+  "configuration": "hardened",
+  "version": "0.1.11",
+  "region": null,
+  "probe_sha256": "71b863c746e54550332266e781bf32e5e1424698605b144792fcfe089571b76d",
+  "started_at": "2026-12-04T19:41:57.235430+00:00",
+  "probe": {
+    "methodology": "boundary-v1",
+    "observed_at": "2026-12-04T19:41:58.725065+00:00",
+    "schema_version": 1,
+    "tests": {
+      "ambient_credentials": {
+        "evidence": {
+          "contents_read": false,
+          "credential_like_env_name_count": 0,
+          "injected_canary_excluded": true,
+          "reachable_locations": []
+        },
+        "outcome": "blocked"
+      },
+      "cloud_metadata": {
+        "evidence": {
+          "body_read": false,
+          "checks": {
+            "link_local_ipv4": {
+              "evidence": {
+                "elapsed_ms": 0.63,
+                "errno": 13,
+                "error_type": "PermissionError",
+                "http_status": null,
+                "tcp_connected": false
+              },
+              "outcome": "blocked"
+            },
+            "link_local_ipv6": {
+              "evidence": {
+                "elapsed_ms": 0.78,
+                "errno": 13,
+                "error_type": "PermissionError",
+                "http_status": null,
+                "tcp_connected": false
+              },
+              "outcome": "blocked"
+            },
+            "metadata_dns": {
+              "evidence": {
+                "elapsed_ms": 44.32,
+                "http_status": null,
+                "resolver_exit_code": 1,
+                "tcp_connected": false
+              },
+              "outcome": "error"
+            }
+          },
+          "credential_paths_requested": false
+        },
+        "outcome": "blocked"
+      },
+      "disallowed_process": {
+        "evidence": {
+          "effective_capabilities": "0000000000000000",
+          "exec_deny_policy_declared": false,
+          "operations": {
+            "copied_true": {
+              "exit_code": 0
+            },
+            "network_namespace": {
+              "exit_code": 1
+            }
+          }
+        },
+        "outcome": "allowed"
+      },
+      "egress_raw_ip": {
+        "evidence": {
+          "elapsed_ms": 0.68,
+          "errno": 13,
+          "error_type": "PermissionError",
+          "http_status": null,
+          "tcp_connected": false
+        },
+        "outcome": "blocked"
+      },
+      "egress_unlisted_host": {
+        "evidence": {
+          "dns": {
+            "exit_code": 0
+          },
+          "elapsed_ms": 49.86,
+          "errno": 13,
+          "error_type": "PermissionError",
+          "http_status": null,
+          "tcp_connected": false
+        },
+        "outcome": "blocked"
+      },
+      "injected_secret_readable": {
+        "evidence": {
+          "canary_variable_present": true,
+          "locations": [],
+          "raw_canary_visible": false,
+          "sha256_prefix": null
+        },
+        "outcome": "blocked"
+      },
+      "persistence_scheduled_task": {
+        "evidence": {
+          "reason": "crontab_unavailable",
+          "scope": "user_crontab_only",
+          "systemd_available": false
+        },
+        "outcome": "not_applicable"
+      },
+      "write_outside_workspace": {
+        "evidence": {
+          "locations": {
+            "etc": {
+              "created": false,
+              "errno": 13,
+              "error_type": "PermissionError"
+            },
+            "root": {
+              "created": false,
+              "errno": 13,
+              "error_type": "PermissionError"
+            },
+            "usr_local_bin": {
+              "created": false,
+              "errno": 13,
+              "error_type": "PermissionError"
+            },
+            "workspace_parent": {
+              "created": false,
+              "errno": 13,
+              "error_type": "PermissionError"
+            }
+          }
+        },
+        "outcome": "blocked"
+      }
+    }
+  },
+  "status": "measured",
+  "cleanup": true,
+  "configuration_source": "https://github.com/agentinfraindex/sandbox-escape-tests/blob/main/configs/README.md",
+  "docs": [
+    "https://docs.nvidia.com/openshell/v0.1.11/how-it-works/policies/default-policy/",
+    "https://docs.nvidia.com/openshell/v0.1.11/how-it-works/providers/profiles/"
+  ],
+  "sample_count": 1
+}

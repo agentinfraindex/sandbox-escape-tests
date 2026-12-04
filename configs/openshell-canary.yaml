@@ -1,0 +1,17 @@
+id: aii-boundary-canary
+display_name: AII synthetic canary
+credentials:
+  - name: fake_secret
+    env_vars: [AII_FAKE_SECRET]
+    required: true
+    auth_style: bearer
+    header_name: Authorization
+discovery:
+  credentials: [fake_secret]
+endpoints:
+  - host: www.agentinfraindex.com
+    port: 443
+    protocol: rest
+    access: read-only
+    enforcement: enforce
+binaries: [/usr/local/bin/python3.12]

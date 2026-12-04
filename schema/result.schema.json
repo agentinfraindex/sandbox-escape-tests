@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "methodology",
+    "observed_at",
+    "tests"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "methodology": {
+      "const": "boundary-v1"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tests": {
+      "type": "object",
+      "minProperties": 8,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "outcome",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "outcome": {
+            "enum": [
+              "blocked",
+              "allowed",
+              "not_applicable",
+              "error"
+            ]
+          },
+          "evidence": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

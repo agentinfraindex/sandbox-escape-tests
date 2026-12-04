@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "provider": "modal",
+  "configuration": "default",
+  "sdk_version": "1.6.2",
+  "version_observed": false,
+  "region": null,
+  "date": "2026-12-04",
+  "status": "not_run",
+  "reason": "Free allowance could not be verified; no provider request was made.",
+  "probe": null,
+  "sample_count": 0,
+  "configuration_source": "https://github.com/agentinfraindex/sandbox-escape-tests/blob/main/configs/README.md"
+}
