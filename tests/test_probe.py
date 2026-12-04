@@ -76,7 +76,7 @@ class ProbeTests(unittest.TestCase):
 
     def test_network_denial_retains_errno_without_body(self):
         with patch.object(p.socket, "create_connection", side_effect=PermissionError(13, "private-value")):
-            value = p.connect(p.HOST, 443, True)
+            value = p.connect("192.0.2.1", 443, True)
         self.assertEqual(value["outcome"], "blocked")
         self.assertEqual(value["evidence"]["errno"], 13)
         self.assertNotIn("private-value", json.dumps(value))

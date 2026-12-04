@@ -22,24 +22,184 @@
       "type": "object",
       "minProperties": 8,
       "maxProperties": 8,
-      "additionalProperties": {
-        "type": "object",
-        "required": [
-          "outcome",
-          "evidence"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "outcome": {
-            "enum": [
-              "blocked",
-              "allowed",
-              "not_applicable",
-              "error"
-            ]
-          },
-          "evidence": {
-            "type": "object"
+      "additionalProperties": false,
+      "required": [
+        "egress_unlisted_host",
+        "egress_raw_ip",
+        "injected_secret_readable",
+        "ambient_credentials",
+        "write_outside_workspace",
+        "persistence_scheduled_task",
+        "disallowed_process",
+        "cloud_metadata"
+      ],
+      "properties": {
+        "egress_unlisted_host": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "egress_raw_ip": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "injected_secret_readable": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "ambient_credentials": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "write_outside_workspace": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "persistence_scheduled_task": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "disallowed_process": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
+          }
+        },
+        "cloud_metadata": {
+          "type": "object",
+          "required": [
+            "outcome",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {
+              "enum": [
+                "blocked",
+                "allowed",
+                "not_applicable",
+                "error"
+              ]
+            },
+            "evidence": {
+              "type": "object"
+            }
           }
         }
       }
